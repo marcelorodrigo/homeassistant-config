@@ -2,7 +2,7 @@
 # Do not recreate them in the UI: a UI copy shadows the YAML entity
 # and pushes it to a suffixed (_2) entity_id.
 # No `initial:` on purpose: it would reset the value on every restart.
-# Start fallbacks live in the automations that read these helpers.
+# automations.yaml holds the start fallbacks (135 / 117 / 5 minutes).
 
 washing_machine_duration_minutes:
   name: "Washing Machine Duration"
