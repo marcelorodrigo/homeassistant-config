@@ -223,7 +223,7 @@
   - alias: Start timer using configurable duration
     data:
       duration: >-
-        {% set mins = states('input_number.washing_machine_duration_minutes') | int %}
+        {% set mins = states('input_number.washing_machine_duration_minutes') | int(135) %}
         {{ '%02d:%02d:00' % (mins // 60, mins % 60) }}
     action: timer.start
     target:
@@ -237,7 +237,7 @@
         {% set person = states.person | selectattr('attributes.user_id', 'eq', uid) | list %}
         {% if person %}{{ person[0].name }}{% else %}Someone{% endif %}
         started a washing cycle.
-        It will be done in {{ states('input_number.washing_machine_duration_minutes') | int }} minutes.
+        It will be done in {{ states('input_number.washing_machine_duration_minutes') | int(135) }} minutes.
   mode: single
 - id: '1740686990162'
   alias: Washing Machine Timer Over Notification
@@ -339,7 +339,7 @@
   - alias: Start timer using configurable duration
     data:
       duration: >-
-        {% set mins = states('input_number.dryer_machine_duration_minutes') | int %}
+        {% set mins = states('input_number.dryer_machine_duration_minutes') | int(117) %}
         {{ '%02d:%02d:00' % (mins // 60, mins % 60) }}
     action: timer.start
     target:
@@ -353,7 +353,7 @@
         {% set person = states.person | selectattr('attributes.user_id', 'eq', uid) | list %}
         {% if person %}{{ person[0].name }}{% else %}Someone{% endif %}
         started a dryer cycle.
-        It will be done in {{ states('input_number.dryer_machine_duration_minutes') | int }} minutes.
+        It will be done in {{ states('input_number.dryer_machine_duration_minutes') | int(117) }} minutes.
   mode: single
 - id: '1740751859592'
   alias: Dryer Machine cycle is over
